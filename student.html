@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal - TechVault Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="logo" href="/">Tech<span>Vault Pro</span></a>
+    <div class="nav-links">
+      <a href="#profile">Profile</a>
+      <a href="#courses">Courses</a>
+      <a href="#jobs">Jobs</a>
+      <a href="#shortlist">Recruiter View</a>
+    </div>
+    <div class="nav-actions">
+      <button class="ghost-btn" id="theme-toggle" type="button">Theme</button>
+      <button class="ghost-btn" id="student-logout" type="button">Logout</button>
+      <button class="primary-btn" id="open-student-login" type="button">Student Login</button>
+    </div>
+  </nav>
+
+  <header class="page-hero panel narrow">
+    <p class="tag">Student Portal</p>
+    <h1>Register once, keep your progress saved, and apply only after you qualify.</h1>
+    <p class="subcopy">This page is only for students. Courses and jobs appear here only after admins publish them from the admin portal.</p>
+  </header>
+
+  <main class="page-shell">
+    <section class="section" id="profile">
+      <div class="section-head left">
+        <p class="tag">Student Profile</p>
+        <h2>Registration and saved details</h2>
+      </div>
+      <div class="grid two">
+        <article class="panel" id="student-profile-panel">
+          <h3>No student logged in</h3>
+          <p class="subcopy">Use the Student Login button to register with your full details.</p>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="tag">Resume</p>
+              <h3>Upload once for job applications</h3>
+            </div>
+          </div>
+          <form id="resume-form" class="stack-form">
+            <input type="file" name="resume" accept=".pdf,.doc,.docx" required>
+            <button class="ghost-btn full-btn" type="submit">Upload Resume</button>
+          </form>
+          <div id="resume-status" class="simple-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="courses">
+      <div class="section-head left">
+        <p class="tag">Published Courses</p>
+        <h2>Only admin-published classes appear here</h2>
+      </div>
+      <div id="student-courses" class="card-grid"></div>
+    </section>
+
+    <section class="section" id="jobs">
+      <div class="section-head left">
+        <p class="tag">Published Jobs</p>
+        <h2>Role-specific tests before apply</h2>
+      </div>
+      <div id="student-jobs" class="card-grid"></div>
+      <article class="panel" id="student-job-result">
+        <p class="tag">Application Status</p>
+        <h3>Take the correct test to unlock the matching application link.</h3>
+      </article>
+    </section>
+
+    <section class="section alt" id="shortlist">
+      <div class="section-head left">
+        <p class="tag">Recruiter View</p>
+        <h2>Preview what recruiters can shortlist</h2>
+      </div>
+      <article class="panel">
+        <div id="recruiter-list" class="simple-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="student-login-modal">
+    <div class="modal-backdrop" data-close="student-login"></div>
+    <div class="modal-card">
+      <button class="close-btn" type="button" data-close="student-login">Close</button>
+      <p class="tag">Student Registration</p>
+      <h3>Enter your complete student details</h3>
+      <form id="student-login-form" class="stack-form">
+        <input name="name" placeholder="Full name" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="qualification" placeholder="Qualification" required>
+        <input name="college_name" placeholder="College name" required>
+        <input name="branch" placeholder="Branch / specialization" required>
+        <input name="graduation_year" placeholder="Graduation year" required>
+        <input name="phone" placeholder="Phone number" required>
+        <input name="city" placeholder="City" required>
+        <button class="primary-btn full-btn" type="submit">Save Student Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="student-test-modal">
+    <div class="modal-backdrop" data-close="student-test"></div>
+    <div class="modal-card">
+      <button class="close-btn" type="button" data-close="student-test">Close</button>
+      <p class="tag" id="student-test-tag">Screening Test</p>
+      <h3 id="student-test-title">Pass the required test</h3>
+      <form id="student-test-form" class="stack-form"></form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="student.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - TechVault Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="topbar">
+    <a class="logo" href="/">Tech<span>Vault Pro</span></a>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#courses">Courses</a>
+      <a href="#jobs">Jobs</a>
+      <a href="#tests">Tests</a>
+    </div>
+    <div class="nav-actions">
+      <button class="ghost-btn" id="theme-toggle" type="button">Theme</button>
+      <button class="ghost-btn" id="admin-logout" type="button">Logout</button>
+      <button class="primary-btn" id="open-admin-login" type="button">Admin Login</button>
+    </div>
+  </nav>
+
+  <header class="page-hero panel narrow">
+    <p class="tag">Admin Portal</p>
+    <h1>Control what gets published to the website.</h1>
+    <p class="subcopy">This page is only for admins. Courses, videos, and jobs appear in the student portal only after admins publish them here.</p>
+    <p class="subcopy"><strong>Demo credentials:</strong> admin@techvaultpro.local / Admin@123</p>
+  </header>
+
+  <main class="page-shell">
+    <section class="section" id="overview">
+      <div class="section-head left">
+        <p class="tag">Overview</p>
+        <h2>Publishing workspace</h2>
+      </div>
+      <article class="panel" id="admin-gate-panel">
+        <h3>Admin login required</h3>
+        <p class="subcopy">Log in to publish courses, upload videos, post jobs, and update test rules.</p>
+      </article>
+    </section>
+
+    <section class="section alt" id="courses">
+      <div class="section-head left">
+        <p class="tag">Courses</p>
+        <h2>Add a course and upload its video file</h2>
+      </div>
+      <div class="grid two admin-locked-block">
+        <article class="panel">
+          <form id="admin-course-form" class="stack-form" enctype="multipart/form-data">
+            <input name="edit_slug" type="hidden">
+            <input name="title" placeholder="Course title" required>
+            <input name="track" placeholder="Track key like java or python" required>
+            <input name="level" placeholder="Level" required>
+            <input name="videos" type="number" placeholder="Video count" required>
+            <input name="checkpoint_after" type="number" placeholder="Checkpoint after videos" required>
+            <input name="topics" placeholder="Topics comma separated" required>
+            <textarea name="description" placeholder="Description" required></textarea>
+            <input type="file" name="video" accept="video/*">
+            <button class="primary-btn full-btn" type="submit">Publish Course</button>
+            <button class="ghost-btn full-btn" id="course-cancel-edit" type="button">Cancel Edit</button>
+          </form>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><p class="tag">Published Courses</p><h3>Course inventory</h3></div></div>
+          <div id="admin-courses" class="simple-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="jobs">
+      <div class="section-head left">
+        <p class="tag">Jobs</p>
+        <h2>Publish job openings</h2>
+      </div>
+      <div class="grid two admin-locked-block">
+        <article class="panel">
+          <form id="admin-job-form" class="stack-form">
+            <input name="edit_slug" type="hidden">
+            <input name="title" placeholder="Job title" required>
+            <input name="company" placeholder="Company" required>
+            <input name="location" placeholder="Location" required>
+            <input name="type" placeholder="Fresher or Experienced" required>
+            <input name="track" placeholder="Test track like java or python" required>
+            <input name="salary" placeholder="Salary" required>
+            <input name="skills" placeholder="Skills comma separated" required>
+            <input name="apply_url" placeholder="Application URL" required>
+            <button class="primary-btn full-btn" type="submit">Publish Job</button>
+            <button class="ghost-btn full-btn" id="job-cancel-edit" type="button">Cancel Edit</button>
+          </form>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><p class="tag">Published Jobs</p><h3>Job inventory</h3></div></div>
+          <div id="admin-jobs" class="simple-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section alt" id="tests">
+      <div class="section-head left">
+        <p class="tag">Tests</p>
+        <h2>Update pass rules and review activity</h2>
+      </div>
+      <div class="grid two admin-locked-block">
+        <article class="panel">
+          <form id="admin-test-form" class="stack-form">
+            <input name="test_key" placeholder="java, python, backend" required>
+            <input name="pass_mark" type="number" placeholder="Pass mark" required>
+            <button class="ghost-btn full-btn" type="submit">Update Pass Rule</button>
+          </form>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><p class="tag">Admin Activity</p><h3>Recent changes</h3></div></div>
+          <div id="admin-activity" class="simple-list"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="admin-login-modal">
+    <div class="modal-backdrop" data-close="admin-login"></div>
+    <div class="modal-card">
+      <button class="close-btn" type="button" data-close="admin-login">Close</button>
+      <p class="tag">Admin Login</p>
+      <h3>Enter admin credentials</h3>
+      <form id="admin-login-form" class="stack-form">
+        <input name="email" type="email" placeholder="Admin email" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <button class="primary-btn full-btn" type="submit">Login as Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

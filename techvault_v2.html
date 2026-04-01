@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechVault – Learn. Test. Launch.</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ── THEME TOKENS ─────────────────────────────────────────────────────────── */
+:root {
+  --font: 'Space Grotesk', sans-serif;
+  --heading: 'Syne', sans-serif;
+  --radius: 14px;
+  --radius2: 8px;
+  --cyan: #38bdf8;
+  --green: #34d399;
+  --red: #f87171;
+  --yellow: #fbbf24;
+  --purple: #a78bfa;
+  --transition: 0.22s ease;
+}
+[data-theme="dark"] {
+  --bg:    #080c18;
+  --bg2:   #0d1225;
+  --bg3:   #111830;
+  --card:  #111828;
+  --card2: #182035;
+  --border: rgba(99,179,237,0.10);
+  --border2:rgba(99,179,237,0.24);
+  --text:  #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #4e6180;
+  --nav-bg: rgba(8,12,24,0.88);
+  --cyan-glow: rgba(56,189,248,0.12);
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+[data-theme="light"] {
+  --bg:    #f0f4f8;
+  --bg2:   #e8eef5;
+  --bg3:   #dde6f0;
+  --card:  #ffffff;
+  --card2: #f4f8fc;
+  --border: rgba(30,80,140,0.10);
+  --border2:rgba(14,165,233,0.30);
+  --text:  #0f172a;
+  --text2: #475569;
+  --text3: #94a3b8;
+  --nav-bg: rgba(240,244,248,0.92);
+  --cyan-glow: rgba(14,165,233,0.08);
+  --shadow: 0 8px 32px rgba(0,0,0,0.10);
+}
+
+/* ── RESET & BASE ─────────────────────────────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;transition:background var(--transition),color var(--transition);}
+
+/* ── ANIMATIONS ───────────────────────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes slideIn{from{transform:translateX(120px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+@keyframes scaleIn{from{transform:scale(.88);opacity:0;}to{transform:scale(1);opacity:1;}}
+@keyframes timerPulse{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,.4);}70%{box-shadow:0 0 0 8px rgba(248,113,113,0);}}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+
+.fade-up{opacity:0;animation:fadeUp .55s ease forwards;}
+.fade-up:nth-child(1){animation-delay:.05s;}
+.fade-up:nth-child(2){animation-delay:.12s;}
+.fade-up:nth-child(3){animation-delay:.19s;}
+.fade-up:nth-child(4){animation-delay:.26s;}
+.fade-up:nth-child(5){animation-delay:.33s;}
+.fade-up:nth-child(6){animation-delay:.40s;}
+
+/* ── NAV ──────────────────────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:var(--nav-bg);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:64px;transition:background var(--transition);
+}
+.logo{font-family:var(--heading);font-size:22px;color:var(--cyan);letter-spacing:-.5px;cursor:pointer;}
+.logo span{color:var(--text);}
+.nav-center{display:flex;gap:28px;list-style:none;}
+.nav-center a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .18s;position:relative;padding-bottom:2px;}
+.nav-center a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--cyan);border-radius:2px;transition:width .2s;}
+.nav-center a:hover{color:var(--cyan);}
+.nav-center a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.theme-toggle{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);
+  background:transparent;cursor:pointer;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;color:var(--text2);
+}
+.theme-toggle:hover{background:var(--card2);color:var(--cyan);}
+.admin-btn{
+  background:transparent;border:1px solid var(--border2);color:var(--text2);
+  font-size:12px;font-weight:600;padding:6px 14px;border-radius:var(--radius2);
+  cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.admin-btn:hover{border-color:var(--purple);color:var(--purple);}
+.nav-cta{
+  background:var(--cyan);color:#0a0e1a;font-size:13px;font-weight:700;
+  padding:8px 18px;border-radius:var(--radius2);border:none;cursor:pointer;
+  font-family:var(--font);transition:all .2s;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(56,189,248,.35);}
+
+/* ── HERO ─────────────────────────────────────────────────────────────────── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:100px 5% 80px;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 65% 55% at 50% -5%,rgba(56,189,248,.09) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 35% at 82% 75%,rgba(52,211,153,.06) 0%,transparent 60%),
+    radial-gradient(ellipse 30% 30% at 15% 60%,rgba(167,139,250,.05) 0%,transparent 60%);
+  transition:all .5s;
+}
+[data-theme="light"] .hero-bg{
+  background:
+    radial-gradient(ellipse 65% 55% at 50% -5%,rgba(14,165,233,.06) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 35% at 82% 75%,rgba(16,185,129,.04) 0%,transparent 60%);
+}
+.grid-pattern{
+  position:absolute;inset:0;z-index:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.hero-content{position:relative;z-index:1;max-width:820px;animation:fadeUp .7s ease both;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--cyan-glow);border:1px solid var(--border2);
+  color:var(--cyan);font-size:12px;font-weight:600;letter-spacing:.5px;
+  padding:6px 16px;border-radius:100px;margin-bottom:28px;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite;}
+h1.hero-title{font-family:var(--heading);font-size:clamp(42px,7.5vw,86px);font-weight:800;line-height:1.04;margin-bottom:22px;}
+h1.hero-title span{color:var(--cyan);}
+.hero-sub{font-size:18px;color:var(--text2);line-height:1.75;max-width:580px;margin:0 auto 38px;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--cyan);color:#0a0e1a;font-weight:700;font-size:15px;
+  padding:14px 30px;border-radius:var(--radius2);border:none;cursor:pointer;
+  font-family:var(--font);transition:all .2s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(56,189,248,.3);}
+.btn-secondary{
+  background:transparent;color:var(--text);font-weight:600;font-size:15px;
+  padding:14px 30px;border-radius:var(--radius2);border:1px solid var(--border2);
+  cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.btn-secondary:hover{background:var(--card2);}
+.stats-row{display:flex;gap:44px;justify-content:center;margin-top:60px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-num{font-family:var(--heading);font-size:30px;font-weight:800;color:var(--cyan);}
+.stat-label{font-size:12px;color:var(--text3);margin-top:3px;letter-spacing:.3px;}
+
+/* ── SECTIONS ─────────────────────────────────────────────────────────────── */
+section{padding:90px 5%;}
+#courses{background:var(--bg2);}
+#jobs{background:var(--bg);}
+#how{background:var(--bg2);}
+#leaderboard{background:var(--bg);}
+.section-header{text-align:center;margin-bottom:52px;}
+.section-tag{font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+.section-title{font-family:var(--heading);font-size:clamp(28px,4vw,46px);font-weight:800;}
+.section-sub{font-size:16px;color:var(--text2);margin-top:10px;}
+
+/* ── CARDS ────────────────────────────────────────────────────────────────── */
+.courses-grid,.jobs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;max-width:1120px;margin:0 auto;}
+.course-card,.job-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;
+}
+.course-card::before,.job-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--cyan),var(--green));
+  opacity:0;transition:opacity .25s;
+}
+.course-card:hover,.job-card:hover{border-color:var(--border2);transform:translateY(-5px);box-shadow:var(--shadow);}
+.course-card:hover::before,.job-card:hover::before{opacity:1;}
+.course-icon{font-size:30px;margin-bottom:12px;}
+.course-title,.job-title{font-size:17px;font-weight:700;margin-bottom:6px;}
+.course-desc,.job-desc{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:16px;}
+.course-meta,.job-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.badge{font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;}
+.badge-blue{background:rgba(56,189,248,.12);color:var(--cyan);}
+.badge-green{background:rgba(52,211,153,.12);color:var(--green);}
+.badge-yellow{background:rgba(251,191,36,.12);color:var(--yellow);}
+.badge-red{background:rgba(248,113,113,.12);color:var(--red);}
+.badge-purple{background:rgba(167,139,250,.12);color:var(--purple);}
+.progress-bar{height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden;margin-top:14px;}
+[data-theme="light"] .progress-bar{background:rgba(0,0,0,.07);}
+.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .6s ease;}
+.prog-label{font-size:11px;color:var(--text3);margin-top:5px;}
+.class-flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:12px;}
+.class-chip{font-size:11px;padding:3px 10px;border-radius:100px;border:1px solid var(--border);}
+.class-chip.unlocked{background:var(--cyan-glow);border-color:rgba(56,189,248,.4);color:var(--cyan);}
+.class-chip.locked{background:transparent;color:var(--text3);}
+.class-chip.test{background:rgba(251,191,36,.09);border-color:rgba(251,191,36,.3);color:var(--yellow);}
+.class-sep{color:var(--text3);font-size:11px;}
+
+/* ── MODAL ────────────────────────────────────────────────────────────────── */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.72);backdrop-filter:blur(5px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-bg.active{display:flex;animation:fadeIn .2s ease;}
+.modal{
+  background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);
+  width:100%;max-width:660px;max-height:91vh;overflow-y:auto;
+  padding:32px;position:relative;animation:scaleIn .22s ease;
+}
+.modal::-webkit-scrollbar{width:5px;}
+.modal::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+.modal-close{
+  position:absolute;top:14px;right:14px;
+  background:var(--card2);border:none;color:var(--text2);
+  font-size:16px;cursor:pointer;width:32px;height:32px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .18s;
+}
+.modal-close:hover{background:var(--border2);color:var(--text);}
+.modal h2{font-family:var(--heading);font-size:24px;margin-bottom:8px;}
+
+/* ── CLASS LIST ───────────────────────────────────────────────────────────── */
+.class-list{display:flex;flex-direction:column;gap:8px;margin-top:16px;}
+.class-item{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;border-radius:var(--radius2);
+  border:1px solid var(--border);background:var(--card);
+  transition:border-color .18s;
+}
+.class-item:hover{border-color:var(--border2);}
+.class-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.class-num.done{background:rgba(52,211,153,.14);color:var(--green);}
+.class-num.active{background:rgba(56,189,248,.14);color:var(--cyan);}
+.class-num.locked{background:rgba(255,255,255,.04);color:var(--text3);}
+.class-info{flex:1;}
+.class-name{font-size:14px;font-weight:600;}
+.class-status{font-size:11px;color:var(--text3);margin-top:2px;}
+.test-row{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
+  border-radius:var(--radius2);background:rgba(251,191,36,.05);
+  border:1px solid rgba(251,191,36,.18);
+}
+.watch-btn{
+  background:var(--cyan);color:#0a0e1a;border:none;font-size:12px;font-weight:700;
+  padding:6px 14px;border-radius:6px;cursor:pointer;font-family:var(--font);flex-shrink:0;
+  transition:opacity .18s;
+}
+.watch-btn:hover{opacity:.82;}
+.take-test-btn{
+  background:rgba(251,191,36,.13);color:var(--yellow);border:1px solid rgba(251,191,36,.3);
+  font-size:12px;font-weight:700;padding:6px 14px;border-radius:6px;cursor:pointer;
+  font-family:var(--font);flex-shrink:0;transition:all .18s;
+}
+.take-test-btn:hover{background:rgba(251,191,36,.22);}
+
+/* ── QUIZ ─────────────────────────────────────────────────────────────────── */
+.quiz-progress{display:flex;gap:6px;margin-bottom:24px;}
+.quiz-dot{height:4px;flex:1;border-radius:2px;background:var(--border);transition:background .3s;}
+.quiz-dot.done{background:var(--cyan);}
+.quiz-dot.current{background:rgba(56,189,248,.4);}
+.quiz-q{font-size:16px;font-weight:600;line-height:1.55;margin-bottom:20px;}
+.quiz-options{display:flex;flex-direction:column;gap:10px;}
+.quiz-opt{
+  padding:12px 16px;border-radius:var(--radius2);border:1px solid var(--border);
+  background:var(--card);cursor:pointer;font-size:14px;text-align:left;
+  font-family:var(--font);color:var(--text);transition:all .18s;
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--border2);background:var(--card2);}
+.quiz-opt.correct{border-color:var(--green)!important;background:rgba(52,211,153,.08)!important;color:var(--green)!important;}
+.quiz-opt.wrong{border-color:var(--red)!important;background:rgba(248,113,113,.08)!important;color:var(--red)!important;}
+.quiz-result{text-align:center;padding:16px 0;}
+.result-icon{font-size:60px;margin-bottom:10px;}
+.result-score{font-size:44px;font-family:var(--heading);color:var(--cyan);}
+.result-score small{font-size:16px;color:var(--text3);font-family:var(--font);}
+.result-title{font-family:var(--heading);font-size:26px;margin:10px 0 8px;}
+.result-msg{color:var(--text2);font-size:15px;margin-bottom:24px;line-height:1.65;}
+.next-btn{
+  background:var(--cyan);color:#0a0e1a;border:none;font-size:14px;font-weight:700;
+  padding:11px 24px;border-radius:var(--radius2);cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.next-btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(56,189,248,.3);}
+
+/* ── TIMER ────────────────────────────────────────────────────────────────── */
+.timer-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:18px;padding:10px 14px;border-radius:var(--radius2);
+  background:var(--card);border:1px solid var(--border);
+}
+.timer-label{font-size:12px;color:var(--text2);font-weight:500;}
+.timer-display{
+  font-family:var(--heading);font-size:20px;font-weight:800;color:var(--cyan);
+  min-width:60px;text-align:right;transition:color .3s;
+}
+.timer-display.warn{color:var(--yellow);}
+.timer-display.danger{color:var(--red);animation:timerPulse 1s infinite;}
+.timer-track{height:4px;background:var(--border);border-radius:2px;flex:1;margin:0 12px;overflow:hidden;}
+.timer-fill{height:100%;border-radius:2px;background:var(--cyan);transition:width 1s linear,background .3s;}
+.timer-fill.warn{background:var(--yellow);}
+.timer-fill.danger{background:var(--red);}
+
+/* ── JOBS ─────────────────────────────────────────────────────────────────── */
+.jobs-filter{display:flex;gap:10px;justify-content:center;margin-bottom:36px;flex-wrap:wrap;}
+.filter-btn{
+  background:var(--card);border:1px solid var(--border);color:var(--text2);
+  font-size:13px;font-weight:500;padding:7px 18px;border-radius:100px;
+  cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--cyan-glow);border-color:rgba(56,189,248,.4);color:var(--cyan);}
+.job-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.company-logo{
+  width:44px;height:44px;border-radius:10px;background:var(--card2);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+}
+.company-name{font-size:13px;color:var(--text2);margin-top:2px;}
+.job-footer{display:flex;align-items:center;justify-content:space-between;margin-top:16px;}
+.salary{font-size:14px;font-weight:700;color:var(--green);}
+.apply-btn{
+  background:transparent;border:1px solid var(--border2);color:var(--cyan);
+  font-size:12px;font-weight:700;padding:7px 16px;border-radius:6px;
+  cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.apply-btn:hover{background:var(--cyan-glow);}
+
+/* ── RESUME UPLOAD ────────────────────────────────────────────────────────── */
+.resume-zone{
+  border:2px dashed var(--border2);border-radius:var(--radius2);padding:24px;text-align:center;
+  cursor:pointer;transition:all .2s;margin:16px 0;background:var(--cyan-glow);
+}
+.resume-zone:hover,.resume-zone.drag{border-color:var(--cyan);background:rgba(56,189,248,.1);}
+.resume-zone-icon{font-size:32px;margin-bottom:8px;}
+.resume-zone p{font-size:13px;color:var(--text2);}
+.resume-zone p strong{color:var(--cyan);}
+.resume-preview{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2);
+  border-radius:var(--radius2);margin:10px 0;font-size:13px;
+}
+.resume-preview .remove-resume{margin-left:auto;background:none;border:none;color:var(--red);cursor:pointer;font-size:16px;}
+.eligibility-banner{
+  padding:14px 16px;border-radius:var(--radius2);margin-bottom:16px;
+  display:flex;align-items:flex-start;gap:12px;font-size:13px;
+}
+.eligibility-banner.warn{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2);color:var(--yellow);}
+.pass-banner,.fail-banner{padding:24px;border-radius:var(--radius2);text-align:center;}
+.pass-banner{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.2);}
+.fail-banner{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2);}
+.pass-banner h3{color:var(--green);font-size:22px;margin-bottom:8px;}
+.fail-banner h3{color:var(--red);font-size:22px;margin-bottom:8px;}
+.pass-banner p,.fail-banner p{font-size:14px;color:var(--text2);margin-bottom:18px;line-height:1.6;}
+.go-apply-btn{
+  background:var(--green);color:#0a0e1a;border:none;font-size:14px;font-weight:700;
+  padding:11px 24px;border-radius:var(--radius2);cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.go-apply-btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(52,211,153,.3);}
+.retry-btn{
+  background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.25);
+  font-size:14px;font-weight:700;padding:11px 24px;border-radius:var(--radius2);
+  cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.retry-btn:hover{background:rgba(248,113,113,.18);}
+
+/* ── HOW IT WORKS ─────────────────────────────────────────────────────────── */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;max-width:1120px;margin:0 auto;}
+.step-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px 22px;text-align:center;transition:all .25s;
+}
+.step-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.step-num{font-family:var(--heading);font-size:38px;font-weight:800;color:var(--cyan);opacity:.25;margin-bottom:2px;}
+.step-icon{font-size:32px;margin-bottom:14px;}
+.step-title{font-size:16px;font-weight:700;margin-bottom:8px;}
+.step-desc{font-size:13px;color:var(--text2);line-height:1.65;}
+
+/* ── LEADERBOARD ──────────────────────────────────────────────────────────── */
+.leader-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:32px;}
+.leader-tab{
+  background:var(--card);border:1px solid var(--border);color:var(--text2);
+  font-size:13px;font-weight:500;padding:7px 18px;border-radius:100px;
+  cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.leader-tab.active{background:var(--cyan-glow);border-color:rgba(56,189,248,.4);color:var(--cyan);}
+.leader-table{max-width:720px;margin:0 auto;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);}
+.leader-row{
+  display:grid;grid-template-columns:50px 1fr 80px 80px 80px;align-items:center;
+  padding:14px 20px;border-bottom:1px solid var(--border);background:var(--card);
+  transition:background .18s;
+}
+.leader-row:last-child{border-bottom:none;}
+.leader-row:hover{background:var(--card2);}
+.leader-row.header{background:var(--card2);font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;}
+.rank-badge{font-family:var(--heading);font-size:16px;font-weight:800;}
+.rank-1{color:var(--yellow);}
+.rank-2{color:var(--text2);}
+.rank-3{color:#cd7f32;}
+.rank-rest{color:var(--text3);font-size:13px;}
+.leader-name{font-weight:600;font-size:14px;}
+.leader-score{font-weight:700;color:var(--cyan);text-align:center;}
+.leader-pct{text-align:center;font-size:13px;color:var(--text2);}
+.leader-course{font-size:12px;color:var(--text3);}
+.empty-leader{text-align:center;padding:48px;color:var(--text3);}
+
+/* ── ADMIN PANEL ──────────────────────────────────────────────────────────── */
+.admin-tabs{display:flex;gap:4px;margin-bottom:24px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:4px;}
+.a-tab{
+  flex:1;padding:9px;text-align:center;font-size:13px;font-weight:600;
+  border-radius:6px;cursor:pointer;transition:all .2s;color:var(--text2);border:none;background:transparent;font-family:var(--font);
+}
+.a-tab.active{background:var(--cyan);color:#0a0e1a;}
+.admin-form label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;margin-top:14px;}
+.admin-form input,.admin-form textarea,.admin-form select{
+  width:100%;padding:10px 12px;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius2);color:var(--text);font-family:var(--font);font-size:14px;
+  transition:border-color .18s;outline:none;
+}
+.admin-form input:focus,.admin-form textarea:focus,.admin-form select:focus{border-color:var(--border2);}
+.admin-form textarea{resize:vertical;min-height:80px;}
+.admin-form select option{background:var(--bg3);}
+.admin-save{
+  margin-top:20px;width:100%;background:var(--cyan);color:#0a0e1a;border:none;
+  font-size:14px;font-weight:700;padding:12px;border-radius:var(--radius2);
+  cursor:pointer;font-family:var(--font);transition:all .2s;
+}
+.admin-save:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(56,189,248,.3);}
+.admin-list-item{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  border-radius:var(--radius2);border:1px solid var(--border);background:var(--card);
+  margin-bottom:8px;
+}
+.admin-list-item .a-del{margin-left:auto;background:none;border:none;color:var(--red);cursor:pointer;font-size:14px;padding:2px 6px;border-radius:4px;transition:background .18s;}
+.admin-list-item .a-del:hover{background:rgba(248,113,113,.12);}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:520px){.admin-grid{grid-template-columns:1fr;}}
+
+/* ── FOOTER ───────────────────────────────────────────────────────────────── */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:44px 5%;text-align:center;
+}
+.footer-logo{font-family:var(--heading);font-size:22px;color:var(--cyan);}
+.footer-logo span{color:var(--text);}
+footer p{font-size:13px;color:var(--text3);margin-top:6px;}
+
+/* ── TOAST ────────────────────────────────────────────────────────────────── */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  background:var(--card2);border:1px solid var(--border2);border-radius:var(--radius2);
+  padding:12px 18px;font-size:14px;
+  transform:translateY(80px);opacity:0;transition:all .3s;max-width:320px;
+  animation:slideIn .3s ease;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ── SCROLLBAR ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+
+@media(max-width:640px){
+  .nav-center{display:none;}
+  h1.hero-title{font-size:38px;}
+  .stats-row{gap:24px;}
+  .leader-row{grid-template-columns:40px 1fr 70px 60px;}
+  .leader-course{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────────────────────── -->
+<nav>
+  <div class="logo" onclick="scrollTop()">Tech<span>Vault</span></div>
+  <ul class="nav-center">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#jobs">Jobs</a></li>
+    <li><a href="#leaderboard">Leaderboard</a></li>
+    <li><a href="#how">How It Works</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    <button class="admin-btn" onclick="openAdmin()">⚙ Admin</button>
+    <button class="nav-cta" onclick="scrollTo({top:document.getElementById('courses').offsetTop-70,behavior:'smooth'})">Start Learning</button>
+  </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><div class="badge-dot"></div> India's #1 Tech Learning Hub</div>
+    <h1 class="hero-title">Learn. <span>Test.</span><br>Launch Your Career.</h1>
+    <p class="hero-sub">Structured video classes for Java, Python, and more — plus exclusive job openings with smart eligibility screening.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollTo({top:document.getElementById('courses').offsetTop-70,behavior:'smooth'})">Browse Courses</button>
+      <button class="btn-secondary" onclick="scrollTo({top:document.getElementById('jobs').offsetTop-70,behavior:'smooth'})">View Job Openings</button>
+    </div>
+    <div class="stats-row" id="hero-stats"></div>
+  </div>
+</section>
+
+<!-- ── COURSES ────────────────────────────────────────────────────────────────── -->
+<section id="courses">
+  <div class="section-header">
+    <div class="section-tag">Video Classes</div>
+    <h2 class="section-title">Structured Tech Courses</h2>
+    <p class="section-sub">Watch 3–4 videos per module, then unlock the next with a timed quiz</p>
+  </div>
+  <div class="courses-grid" id="courses-grid"></div>
+</section>
+
+<!-- ── JOBS ──────────────────────────────────────────────────────────────────── -->
+<section id="jobs">
+  <div class="section-header">
+    <div class="section-tag">Career Opportunities</div>
+    <h2 class="section-title">Job Openings</h2>
+    <p class="section-sub">Upload your resume + pass a timed eligibility test before you apply</p>
+  </div>
+  <div class="jobs-filter">
+    <button class="filter-btn active" onclick="filterJobs('all',this)">All</button>
+    <button class="filter-btn" onclick="filterJobs('fresher',this)">Fresher</button>
+    <button class="filter-btn" onclick="filterJobs('experienced',this)">Experienced</button>
+    <button class="filter-btn" onclick="filterJobs('remote',this)">Remote</button>
+  </div>
+  <div class="jobs-grid" id="jobs-grid"></div>
+</section>
+
+<!-- ── LEADERBOARD ────────────────────────────────────────────────────────────── -->
+<section id="leaderboard">
+  <div class="section-header">
+    <div class="section-tag">Hall of Fame</div>
+    <h2 class="section-title">Leaderboard</h2>
+    <p class="section-sub">Top performers across courses and job eligibility tests</p>
+  </div>
+  <div class="leader-tabs">
+    <button class="leader-tab active" onclick="switchLeaderTab('course',this)">Course Tests</button>
+    <button class="leader-tab" onclick="switchLeaderTab('job',this)">Job Eligibility</button>
+  </div>
+  <div id="leader-board"></div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────────────────────── -->
+<section id="how">
+  <div class="section-header">
+    <div class="section-tag">Process</div>
+    <h2 class="section-title">How TechVault Works</h2>
+    <p class="section-sub">From learning to landing your dream job — step by step</p>
+  </div>
+  <div class="steps">
+    <div class="step-card fade-up"><div class="step-num">01</div><div class="step-icon">🎬</div><div class="step-title">Watch Video Classes</div><div class="step-desc">Access structured tech videos organized into bite-sized modules.</div></div>
+    <div class="step-card fade-up"><div class="step-num">02</div><div class="step-icon">⏱️</div><div class="step-title">Timed Module Quiz</div><div class="step-desc">After 3–4 videos, a 10-minute timed quiz activates. Score 70%+ to unlock next module.</div></div>
+    <div class="step-card fade-up"><div class="step-num">03</div><div class="step-icon">📄</div><div class="step-title">Upload Your Resume</div><div class="step-desc">Attach your resume before applying to any job opening.</div></div>
+    <div class="step-card fade-up"><div class="step-num">04</div><div class="step-icon">✅</div><div class="step-title">Eligibility Test</div><div class="step-desc">Pass a quick timed test. Only qualified candidates get the application link.</div></div>
+    <div class="step-card fade-up"><div class="step-num">05</div><div class="step-icon">🚀</div><div class="step-title">Apply & Get Hired</div><div class="step-desc">Clear the test → direct redirect to the official application. Merit-based, always.</div></div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-logo">Tech<span>Vault</span></div>
+  <p>© 2025 TechVault. Built for India's next-gen developers.</p>
+  <p style="margin-top:4px;">📧 hello@techvault.in &nbsp;·&nbsp; Made with passion 🔥</p>
+</footer>
+
+<!-- ── MODALS ─────────────────────────────────────────────────────────────────── -->
+
+<!-- Course Detail -->
+<div class="modal-bg" id="course-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('course-modal')">✕</button>
+    <div id="course-modal-content"></div>
+  </div>
+</div>
+
+<!-- Quiz (Course) -->
+<div class="modal-bg" id="quiz-modal">
+  <div class="modal" style="max-width:580px;">
+    <button class="modal-close" onclick="closeModal('quiz-modal');clearTimer()">✕</button>
+    <div id="quiz-content"></div>
+  </div>
+</div>
+
+<!-- Job Test -->
+<div class="modal-bg" id="job-test-modal">
+  <div class="modal" style="max-width:580px;">
+    <button class="modal-close" onclick="closeModal('job-test-modal');clearTimer()">✕</button>
+    <div id="job-test-content"></div>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div class="modal-bg" id="admin-modal">
+  <div class="modal" style="max-width:700px;">
+    <button class="modal-close" onclick="closeModal('admin-modal')">✕</button>
+    <h2 style="margin-bottom:4px;">⚙ Admin Panel</h2>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:20px;">Manage courses and job openings</p>
+    <div class="admin-tabs">
+      <button class="a-tab active" onclick="adminTab('courses',this)">📚 Courses</button>
+      <button class="a-tab" onclick="adminTab('jobs',this)">💼 Jobs</button>
+    </div>
+    <div id="admin-content"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ── SCRIPT ──────────────────────────────────────────────────────────────────── -->
+<script>
+/* ─── STORAGE HELPERS ──────────────────────────────────────────────────────── */
+const LS = {
+  get:(k,def)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):def; }catch(e){return def;} },
+  set:(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+
+/* ─── DEFAULT DATA ─────────────────────────────────────────────────────────── */
+const DEFAULT_COURSES = [
+  { id:1, icon:'☕', title:'Java Fundamentals', desc:'From basics to OOP — master Java with hands-on video lessons and quizzes every 4 classes.', tags:['Beginner','Java'], color:'badge-yellow',
+    modules:[
+      {name:'Intro to Java',classes:['What is Java?','JDK & Setup','Hello World','Data Types'],test:'Module 1 Quiz',progress:100},
+      {name:'OOP Concepts',classes:['Classes & Objects','Inheritance','Polymorphism','Abstraction'],test:'Module 2 Quiz',progress:75},
+      {name:'Collections',classes:['ArrayList','HashMap','LinkedList','Iterator'],test:'Module 3 Quiz',progress:0},
+    ]},
+  { id:2, icon:'🐍', title:'Python for Everyone', desc:'Learn Python from scratch — syntax, functions, data structures, and real projects.', tags:['Beginner','Python'], color:'badge-blue',
+    modules:[
+      {name:'Python Basics',classes:['Intro & Setup','Variables & Types','Conditions','Loops'],test:'Module 1 Quiz',progress:100},
+      {name:'Functions & Files',classes:['Def Functions','Lambda','File I/O','Exceptions'],test:'Module 2 Quiz',progress:25},
+      {name:'Data Structures',classes:['Lists','Dicts','Tuples','Sets'],test:'Module 3 Quiz',progress:0},
+    ]},
+  { id:3, icon:'⚛️', title:'React & JavaScript', desc:'Build modern UIs with React — components, hooks, state management and more.', tags:['Intermediate','JavaScript'], color:'badge-green',
+    modules:[
+      {name:'JS Essentials',classes:['ES6 Features','Async/Await','Fetch API','DOM Basics'],test:'Module 1 Quiz',progress:50},
+      {name:'React Core',classes:['Components','Props & State','Hooks','Effects'],test:'Module 2 Quiz',progress:0},
+    ]},
+  { id:4, icon:'🗄️', title:'SQL & Databases', desc:'Master relational databases — queries, joins, indexing, and real-world design.', tags:['Beginner','SQL'], color:'badge-red',
+    modules:[
+      {name:'SQL Basics',classes:['SELECT & FROM','WHERE Clause','ORDER BY','GROUP BY'],test:'Module 1 Quiz',progress:0},
+      {name:'Joins & Indexes',classes:['INNER JOIN','LEFT JOIN','Indexes','Views'],test:'Module 2 Quiz',progress:0},
+    ]},
+];
+
+const DEFAULT_JOBS = [
+  {id:1,emoji:'💻',company:'Infosys',title:'Java Developer – Fresher',type:'fresher',location:'Bangalore',salary:'₹4–6 LPA',remote:false,desc:'Build enterprise Java apps. Strong OOP knowledge required.',applyUrl:'https://infosys.com/careers',tags:['Java','Spring Boot','Fresher']},
+  {id:2,emoji:'🏢',company:'TCS',title:'Python Analyst',type:'fresher',location:'Chennai',salary:'₹3.5–5 LPA',remote:false,desc:'Data analysis and automation using Python. Great for fresh grads.',applyUrl:'https://tcs.com/careers',tags:['Python','Data','Fresher']},
+  {id:3,emoji:'🌐',company:'Wipro',title:'Full Stack Developer',type:'experienced',location:'Hyderabad',salary:'₹8–14 LPA',remote:false,desc:'2+ years experience in React & Node.js. Lead product features.',applyUrl:'https://wipro.com/careers',tags:['React','Node','2+ yrs']},
+  {id:4,emoji:'☁️',company:'HCL Tech',title:'Cloud Engineer (Remote)',type:'experienced',location:'Remote',salary:'₹10–18 LPA',remote:true,desc:'AWS/Azure cloud infra management. DevOps mindset essential.',applyUrl:'https://hcltech.com/careers',tags:['AWS','DevOps','Remote']},
+  {id:5,emoji:'🔒',company:'Accenture',title:'Cybersecurity Trainee',type:'fresher',location:'Pune',salary:'₹4–7 LPA',remote:false,desc:'Entry-level security analyst. Learn & grow in a global team.',applyUrl:'https://accenture.com/careers',tags:['Security','Fresher','Networking']},
+  {id:6,emoji:'📱',company:'Capgemini',title:'React Native Dev',type:'experienced',location:'Remote',salary:'₹9–15 LPA',remote:true,desc:'Build mobile apps with React Native. 2+ years mobile dev experience.',applyUrl:'https://capgemini.com/careers',tags:['React Native','Remote','2+ yrs']},
+];
+
+/* ─── STATE ────────────────────────────────────────────────────────────────── */
+let COURSES = LS.get('tv_courses', DEFAULT_COURSES);
+let JOBS    = LS.get('tv_jobs',    DEFAULT_JOBS);
+let leaderboardCourse = LS.get('tv_lb_course', []);
+let leaderboardJob    = LS.get('tv_lb_job',    []);
+let leaderActiveTab   = 'course';
+let resumeFile        = null;
+let timerInterval     = null;
+let timerSeconds      = 0;
+let timerMax          = 0;
+
+let quizState = {questions:[],current:0,score:0,type:'',context:null,timeLeft:0};
+let jobTestState = {questions:[],current:0,score:0,job:null};
+
+/* ─── QUIZ DATA ────────────────────────────────────────────────────────────── */
+const COURSE_QUIZ = {
+  1:[{q:'What does JVM stand for?',opts:['Java Virtual Machine','Java Verified Module','Java Variable Manager','Java Version Manager'],ans:0},{q:'Which keyword creates an object in Java?',opts:['create','build','new','make'],ans:2},{q:'Java source file extension?',opts:['.jv','.java','.jav','.js'],ans:1},{q:'Which is NOT a Java primitive?',opts:['int','String','boolean','double'],ans:1}],
+  2:[{q:'What does PEP stand for in Python?',opts:['Python Enhancement Proposal','Python Error Protocol','Python Extension Package','Python Execution Plan'],ans:0},{q:'Which symbol starts a comment?',opts:['//','/*','#','--'],ans:2},{q:'Output function in Python?',opts:['echo()','print()','console.log()','output()'],ans:1},{q:'Python uses ___ for indentation.',opts:['Curly braces','Semicolons','Parentheses','Whitespace'],ans:3}],
+  3:[{q:'Hook for local state in React?',opts:['useEffect','useRef','useState','useContext'],ans:2},{q:'JSX stands for?',opts:['JavaScript Xml','Java Syntax Extension','JS eXpress','JavaScript eXecution'],ans:0},{q:'Browser data fetching method?',opts:['getData()','fetch()','request()','getApi()'],ans:1},{q:'Correct ES6 const declaration?',opts:['var x = 1','let x = 1','const x = 1','fixed x = 1'],ans:2}],
+  4:[{q:'SQL clause that filters rows?',opts:['ORDER BY','GROUP BY','WHERE','HAVING'],ans:2},{q:'Returns all left table rows?',opts:['INNER JOIN','RIGHT JOIN','LEFT JOIN','FULL JOIN'],ans:2},{q:'SELECT * FROM users returns?',opts:['No data','Column names','All rows','Filtered rows'],ans:2},{q:'Function to count rows in SQL?',opts:['SUM()','COUNT()','MAX()','AVG()'],ans:1}],
+};
+const JOB_QUIZ = [
+  {q:'Time complexity of binary search?',opts:['O(n)','O(log n)','O(n²)','O(1)'],ans:1},
+  {q:'HTML stands for?',opts:['HyperText Markup Language','HighText Machine Language','Hyperlink & Text Markup','None of above'],ans:0},
+  {q:'Which data structure uses LIFO?',opts:['Queue','Array','Stack','Linked List'],ans:2},
+  {q:'What is a REST API?',opts:['A type of database','A web service using HTTP','A programming language','An OS component'],ans:1},
+  {q:'Git command to save changes locally?',opts:['git push','git pull','git commit','git fetch'],ans:2},
+];
+
+/* ─── THEME ────────────────────────────────────────────────────────────────── */
+let isDark = LS.get('tv_theme','dark') === 'dark';
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', isDark?'dark':'light');
+  document.getElementById('themeBtn').textContent = isDark?'🌙':'☀️';
+  LS.set('tv_theme', isDark?'dark':'light');
+}
+function toggleTheme(){ isDark=!isDark; applyTheme(); }
+applyTheme();
+
+/* ─── TIMER ────────────────────────────────────────────────────────────────── */
+function startTimer(seconds, onTick, onEnd){
+  clearTimer();
+  timerMax = seconds;
+  timerSeconds = seconds;
+  onTick(timerSeconds, timerMax);
+  timerInterval = setInterval(()=>{
+    timerSeconds--;
+    onTick(timerSeconds, timerMax);
+    if(timerSeconds<=0){ clearTimer(); onEnd(); }
+  },1000);
+}
+function clearTimer(){ if(timerInterval){ clearInterval(timerInterval); timerInterval=null; } }
+function fmtTime(s){ return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+function timerHTML(id){ return `<div class="timer-bar"><span class="timer-label">⏱ Time Remaining</span><div class="timer-track"><div class="timer-fill" id="timer-fill-${id}"></div></div><div class="timer-display" id="timer-disp-${id}">10:00</div></div>`; }
+function updateTimerUI(id, left, max){
+  const d = document.getElementById('timer-disp-'+id);
+  const f = document.getElementById('timer-fill-'+id);
+  if(!d||!f) return;
+  const pct = (left/max)*100;
+  d.textContent = fmtTime(left);
+  f.style.width = pct+'%';
+  const cls = pct>50?'':pct>20?'warn':'danger';
+  d.className = 'timer-display '+(cls);
+  f.className = 'timer-fill '+(cls);
+}
+
+/* ─── COURSES ──────────────────────────────────────────────────────────────── */
+function renderCourses(){
+  const g = document.getElementById('courses-grid');
+  g.innerHTML = COURSES.map(c=>{
+    const total = Math.round(c.modules.reduce((s,m)=>s+m.progress,0)/c.modules.length);
+    return `<div class="course-card fade-up" onclick="openCourse(${c.id})">
+      <div class="course-icon">${c.icon}</div>
+      <div class="course-title">${c.title}</div>
+      <div class="course-desc">${c.desc}</div>
+      <div class="course-meta">${c.tags.map(t=>`<span class="badge ${c.color}">${t}</span>`).join('')}<span class="badge badge-green">${c.modules.length} Modules</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${total}%"></div></div>
+      <div class="prog-label">${total}% Complete</div>
+      <div class="class-flow">
+        ${c.modules.map((m,i)=>{
+          const locked=i>0&&c.modules[i-1].progress<100;
+          return `<span class="class-chip ${locked?'locked':'unlocked'}">${m.name}</span><span class="class-sep">›</span><span class="class-chip test">Quiz</span>${i<c.modules.length-1?'<span class="class-sep">›</span>':''}`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openCourse(id){
+  const c = COURSES.find(x=>x.id===id);
+  let html = `<div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+    <span style="font-size:38px;">${c.icon}</span>
+    <div><h2>${c.title}</h2><p style="color:var(--text2);font-size:14px;margin-top:4px;">${c.modules.length} modules · 3–4 videos per module · Timed quiz to unlock next</p></div>
+  </div>`;
+  c.modules.forEach((m,mi)=>{
+    const locked = mi>0&&c.modules[mi-1].progress<100;
+    html += `<div style="margin-bottom:20px;">
+      <div style="font-size:11px;font-weight:700;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px;">Module ${mi+1} — ${m.name}</div>
+      <div class="class-list">`;
+    m.classes.forEach((cl,ci)=>{
+      const done = m.progress===100||(m.progress>0&&ci<m.classes.length*m.progress/100);
+      const nc = done?'done':locked?'locked':'active';
+      html += `<div class="class-item" style="${locked?'opacity:.4;':''}">
+        <div class="class-num ${nc}">${done?'✓':ci+1}</div>
+        <div class="class-info"><div class="class-name">Class ${ci+1}: ${cl}</div><div class="class-status">${done?'Completed':locked?'Locked':'Available'}</div></div>
+        ${!locked?`<button class="watch-btn" onclick="showToast('▶ Opening: ${cl}')">Watch</button>`:''}
+      </div>`;
+    });
+    html += `<div class="test-row">
+      <span style="font-size:20px;">📝</span>
+      <div class="class-info"><div class="class-name">${m.test} <span style="font-size:11px;color:var(--text3);">(10 min timer)</span></div><div class="class-status">${locked?'Complete previous module first':m.progress>=75?'Ready to take':'Watch all classes first'}</div></div>
+      ${m.progress>=75&&!locked?`<button class="take-test-btn" onclick="startCourseQuiz(${id},${mi})">Take Test</button>`:''}
+    </div></div></div>`;
+  });
+  document.getElementById('course-modal-content').innerHTML = html;
+  document.getElementById('course-modal').classList.add('active');
+}
+
+/* ─── COURSE QUIZ ──────────────────────────────────────────────────────────── */
+function startCourseQuiz(courseId, moduleIdx){
+  closeModal('course-modal');
+  const qs = (COURSE_QUIZ[courseId]||COURSE_QUIZ[1]).slice();
+  quizState = {questions:qs,current:0,score:0,type:'course',context:{courseId,moduleIdx}};
+  renderCourseQuiz();
+  document.getElementById('quiz-modal').classList.add('active');
+  startTimer(600,
+    (left,max)=>updateTimerUI('cq',left,max),
+    ()=>{ showQuizResult('quiz-content','course'); }
+  );
+}
+function renderCourseQuiz(){
+  const s = quizState;
+  if(s.current>=s.questions.length){ clearTimer(); showQuizResult('quiz-content','course'); return; }
+  const q = s.questions[s.current];
+  const dots = s.questions.map((_,i)=>`<div class="quiz-dot ${i<s.current?'done':i===s.current?'current':''}"></div>`).join('');
+  document.getElementById('quiz-content').innerHTML = `
+    <div style="font-size:12px;color:var(--text3);margin-bottom:10px;">Course Quiz · Q${s.current+1} of ${s.questions.length}</div>
+    ${timerHTML('cq')}
+    <div class="quiz-progress">${dots}</div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-options">${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerCourseQuiz(${i})">${o}</button>`).join('')}</div>`;
+  updateTimerUI('cq',timerSeconds,timerMax);
+}
+function answerCourseQuiz(idx){
+  const s = quizState;
+  const q = s.questions[s.current];
+  document.querySelectorAll('.quiz-opt').forEach((b,i)=>{ b.disabled=true; if(i===q.ans)b.classList.add('correct'); else if(i===idx)b.classList.add('wrong'); });
+  if(idx===q.ans) s.score++;
+  setTimeout(()=>{ s.current++; renderCourseQuiz(); },900);
+}
+
+/* ─── SHARED RESULT ────────────────────────────────────────────────────────── */
+function showQuizResult(elId, type){
+  clearTimer();
+  const s = type==='course'?quizState:jobTestState;
+  const total = s.questions.length;
+  const pct = Math.round(s.score/total*100);
+  const pass = pct>=70;
+  if(type==='course'){
+    if(pass){
+      const {courseId,moduleIdx} = s.context;
+      const c = COURSES.find(x=>x.id===courseId);
+      c.modules[moduleIdx].progress=100;
+      if(c.modules[moduleIdx+1]) c.modules[moduleIdx+1].progress=Math.max(c.modules[moduleIdx+1].progress,1);
+      LS.set('tv_courses',COURSES);
+      addToLeaderboard('course',`Course ${courseId} M${moduleIdx+1}`,pct,s.score,total);
+    }
+  }
+  document.getElementById(elId).innerHTML = `<div class="quiz-result">
+    <div class="result-icon">${pass?'🎉':'😔'}</div>
+    <div class="result-score">${pct}%<small>/100%</small></div>
+    <div class="result-title" style="color:${pass?'var(--green)':'var(--red)'};">${pass?'Passed! 🏆':'Try Again'}</div>
+    <div class="result-msg">${pass?`Great! You scored ${s.score}/${total}. ${type==='course'?'Next module unlocked!':''}`:`You scored ${s.score}/${total}. You need 70%+ to pass. Keep practicing!`}</div>
+    <button class="next-btn" style="background:${pass?'var(--green)':'var(--cyan)'};" onclick="closeModal('${type==='course'?'quiz':'job-test'}-modal');renderCourses();renderLeaderboard();">
+      ${pass?'Continue →':'Back'}
+    </button>
+  </div>`;
+}
+
+/* ─── JOBS ─────────────────────────────────────────────────────────────────── */
+function renderJobs(filter='all'){
+  const g = document.getElementById('jobs-grid');
+  const filtered = JOBS.filter(j=>filter==='all'||(filter==='remote'?j.remote:j.type===filter));
+  g.innerHTML = filtered.map(j=>`
+    <div class="job-card fade-up">
+      <div class="job-header">
+        <div class="company-logo">${j.emoji}</div>
+        <div><div class="job-title">${j.title}</div><div class="company-name">${j.company} · ${j.location}</div></div>
+      </div>
+      <div class="job-tags">${j.tags.map(t=>`<span class="badge badge-blue">${t}</span>`).join('')}</div>
+      <div class="job-desc">${j.desc}</div>
+      <div class="job-footer">
+        <div class="salary">${j.salary}</div>
+        <button class="apply-btn" onclick="openJobTest(${j.id})">Apply Now →</button>
+      </div>
+    </div>`).join('')||`<div style="text-align:center;color:var(--text3);padding:48px;grid-column:1/-1;">No jobs in this category.</div>`;
+}
+function filterJobs(f,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderJobs(f);
+}
+
+/* ─── JOB TEST ─────────────────────────────────────────────────────────────── */
+function openJobTest(jobId){
+  const j = JOBS.find(x=>x.id===jobId);
+  resumeFile = null;
+  jobTestState = {questions:[...JOB_QUIZ],current:0,score:0,job:j};
+  renderJobPhase('intro');
+  document.getElementById('job-test-modal').classList.add('active');
+}
+function renderJobPhase(phase){
+  const j = jobTestState.job;
+  const el = document.getElementById('job-test-content');
+  if(phase==='intro'){
+    el.innerHTML = `
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+        <span style="font-size:36px;">${j.emoji}</span>
+        <div><div style="font-size:19px;font-weight:700;">${j.title}</div><div style="font-size:13px;color:var(--text2);">${j.company} · ${j.salary}</div></div>
+      </div>
+      <div class="eligibility-banner warn">⚠️ &nbsp;You must upload your resume and pass a <strong>5-question timed eligibility test (8 minutes)</strong> before accessing the application link.</div>
+      <div style="margin-bottom:16px;">
+        <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px;">📄 Upload Resume (PDF / DOC)</div>
+        <div class="resume-zone" id="resume-zone" onclick="document.getElementById('resume-input').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
+          <div class="resume-zone-icon">📁</div>
+          <p><strong>Click to upload</strong> or drag & drop</p>
+          <p style="margin-top:4px;font-size:12px;">PDF, DOC, DOCX up to 5MB</p>
+        </div>
+        <input type="file" id="resume-input" accept=".pdf,.doc,.docx" style="display:none" onchange="handleResumeUpload(this)">
+        <div id="resume-preview"></div>
+      </div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:18px;">📋 5 questions · 70% passing · Timed 8 minutes</div>
+      <button class="next-btn" onclick="startJobQuiz()" id="start-job-btn" style="width:100%;opacity:.45;cursor:not-allowed;" disabled>Upload Resume to Start →</button>`;
+  } else if(phase==='quiz'){
+    const s = jobTestState;
+    if(s.current>=s.questions.length){ clearTimer(); showQuizResult('job-test-content','job'); return; }
+    const q = s.questions[s.current];
+    const dots = s.questions.map((_,i)=>`<div class="quiz-dot ${i<s.current?'done':i===s.current?'current':''}"></div>`).join('');
+    el.innerHTML = `
+      <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">Eligibility Test · ${j.company} · Q${s.current+1}/${s.questions.length}</div>
+      ${timerHTML('jq')}
+      <div class="quiz-progress">${dots}</div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-options">${q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerJobQuiz(${i})">${o}</button>`).join('')}</div>`;
+    updateTimerUI('jq',timerSeconds,timerMax);
+  }
+}
+function handleResumeUpload(input){
+  const file = input.files[0];
+  if(!file) return;
+  resumeFile = file;
+  document.getElementById('resume-preview').innerHTML = `<div class="resume-preview">📎 &nbsp;<span style="font-weight:600;">${file.name}</span> <span style="color:var(--text3);font-size:12px;">(${(file.size/1024).toFixed(1)} KB)</span><button class="remove-resume" onclick="removeResume()">✕</button></div>`;
+  const btn = document.getElementById('start-job-btn');
+  btn.disabled=false; btn.style.opacity='1'; btn.style.cursor='pointer';
+}
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById('resume-zone').classList.remove('drag');
+  const file = e.dataTransfer.files[0];
+  if(file){ const dt=new DataTransfer(); dt.items.add(file); document.getElementById('resume-input').files=dt.files; handleResumeUpload(document.getElementById('resume-input')); }
+}
+function removeResume(){
+  resumeFile=null;
+  document.getElementById('resume-preview').innerHTML='';
+  document.getElementById('resume-input').value='';
+  const btn=document.getElementById('start-job-btn');
+  btn.disabled=true; btn.style.opacity='.45'; btn.style.cursor='not-allowed';
+}
+function startJobQuiz(){
+  if(!resumeFile){ showToast('⚠️ Please upload your resume first!'); return; }
+  jobTestState.current=0; jobTestState.score=0;
+  renderJobPhase('quiz');
+  startTimer(480,
+    (left,max)=>updateTimerUI('jq',left,max),
+    ()=>{ showQuizResult('job-test-content','job'); }
+  );
+}
+function answerJobQuiz(idx){
+  const s = jobTestState;
+  const q = s.questions[s.current];
+  document.querySelectorAll('.quiz-opt').forEach((b,i)=>{ b.disabled=true; if(i===q.ans)b.classList.add('correct'); else if(i===idx)b.classList.add('wrong'); });
+  if(idx===q.ans) s.score++;
+  setTimeout(()=>{ s.current++; renderJobPhase('quiz'); },900);
+}
+
+/* Override showQuizResult for job to add apply button */
+const _origShowQuizResult = showQuizResult;
+window.showQuizResultJob = function(elId){
+  clearTimer();
+  const s = jobTestState;
+  const pct = Math.round(s.score/s.questions.length*100);
+  const pass = pct>=70;
+  if(pass) addToLeaderboard('job',s.job.title,pct,s.score,s.questions.length);
+  document.getElementById(elId).innerHTML = pass ?
+    `<div class="pass-banner">
+      <div style="font-size:52px;margin-bottom:10px;">🎉</div>
+      <h3>You're Eligible!</h3>
+      <div style="font-family:var(--heading);font-size:40px;color:var(--green);margin:8px 0;">${pct}%</div>
+      <p>You scored ${s.score}/${s.questions.length}. Resume <strong>${resumeFile?resumeFile.name:'uploaded'}</strong> noted. You've unlocked the application link for <strong>${s.job.title}</strong> at ${s.job.company}!</p>
+      <button class="go-apply-btn" onclick="goApply('${s.job.applyUrl}')">Go to Application →</button>
+    </div>` :
+    `<div class="fail-banner">
+      <div style="font-size:52px;margin-bottom:10px;">❌</div>
+      <h3>Not Eligible Yet</h3>
+      <div style="font-family:var(--heading);font-size:40px;color:var(--red);margin:8px 0;">${pct}%</div>
+      <p>You scored ${s.score}/${s.questions.length}. A minimum of <strong>70%</strong> is required to apply for <strong>${s.job.title}</strong>. Strengthen your basics and try again — you've got this!</p>
+      <button class="retry-btn" onclick="openJobTest(${s.job.id})">Try Again</button>
+    </div>`;
+};
+
+/* Patch showQuizResult to use job version for job type */
+function showQuizResult(elId, type){
+  if(type==='job'){ window.showQuizResultJob(elId); return; }
+  clearTimer();
+  const s = quizState;
+  const total = s.questions.length;
+  const pct = Math.round(s.score/total*100);
+  const pass = pct>=70;
+  if(pass){
+    const {courseId,moduleIdx} = s.context;
+    const c = COURSES.find(x=>x.id===courseId);
+    c.modules[moduleIdx].progress=100;
+    if(c.modules[moduleIdx+1]) c.modules[moduleIdx+1].progress=Math.max(c.modules[moduleIdx+1].progress,1);
+    LS.set('tv_courses',COURSES);
+    addToLeaderboard('course',`${c.title} – M${moduleIdx+1}`,pct,s.score,total);
+  }
+  document.getElementById(elId).innerHTML = `<div class="quiz-result">
+    <div class="result-icon">${pass?'🎉':'😔'}</div>
+    <div class="result-score">${pct}%<small>/100%</small></div>
+    <div class="result-title" style="color:${pass?'var(--green)':'var(--red)'};">${pass?'Module Unlocked! 🏆':'Try Again'}</div>
+    <div class="result-msg">${pass?`You scored ${s.score}/${total}. Next module is now unlocked!`:`You scored ${s.score}/${total}. You need 70%+ to unlock the next module.`}</div>
+    <button class="next-btn" style="background:${pass?'var(--green)':'var(--cyan)'};" onclick="closeModal('quiz-modal');renderCourses();renderLeaderboard();">
+      ${pass?'Continue →':'Back'}
+    </button>
+  </div>`;
+}
+
+function goApply(url){
+  closeModal('job-test-modal');
+  showToast('✅ Redirecting to application page...');
+  setTimeout(()=>window.open(url,'_blank'),1200);
+}
+
+/* ─── LEADERBOARD ──────────────────────────────────────────────────────────── */
+function addToLeaderboard(type, context, pct, score, total){
+  const entry = {name:'You', context, pct, score, total, date: new Date().toLocaleDateString('en-IN')};
+  if(type==='course'){
+    leaderboardCourse.unshift(entry);
+    leaderboardCourse = leaderboardCourse.slice(0,20);
+    LS.set('tv_lb_course',leaderboardCourse);
+  } else {
+    leaderboardJob.unshift(entry);
+    leaderboardJob = leaderboardJob.slice(0,20);
+    LS.set('tv_lb_job',leaderboardJob);
+  }
+}
+function switchLeaderTab(tab, btn){
+  leaderActiveTab = tab;
+  document.querySelectorAll('.leader-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLeaderboard();
+}
+function renderLeaderboard(){
+  const data = leaderActiveTab==='course' ? leaderboardCourse : leaderboardJob;
+  const el = document.getElementById('leader-board');
+  if(!data.length){
+    el.innerHTML = `<div class="empty-leader">🏆 No scores yet. Take a test to appear here!</div>`;
+    return;
+  }
+  const sorted = [...data].sort((a,b)=>b.pct-a.pct);
+  el.innerHTML = `<div class="leader-table">
+    <div class="leader-row header">
+      <div>Rank</div><div>Name / Test</div><div class="leader-score">Score</div><div class="leader-pct">%</div><div class="leader-course">Date</div>
+    </div>
+    ${sorted.map((e,i)=>{
+      const rankCls = i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':'rank-rest';
+      const rankTxt = i===0?'🥇':i===1?'🥈':i===2?'🥉':`#${i+1}`;
+      return `<div class="leader-row">
+        <div class="rank-badge ${rankCls}">${rankTxt}</div>
+        <div><div class="leader-name">${e.name}</div><div style="font-size:11px;color:var(--text3);">${e.context}</div></div>
+        <div class="leader-score">${e.score}/${e.total}</div>
+        <div class="leader-pct" style="color:${e.pct>=70?'var(--green)':'var(--red)'};">${e.pct}%</div>
+        <div class="leader-course">${e.date}</div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+/* ─── ADMIN PANEL ──────────────────────────────────────────────────────────── */
+let adminActiveTab = 'courses';
+function openAdmin(){ adminTab('courses',null); document.getElementById('admin-modal').classList.add('active'); }
+function adminTab(tab, btn){
+  adminActiveTab = tab;
+  document.querySelectorAll('.a-tab').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else document.querySelector('.a-tab').classList.add('active');
+  renderAdminContent();
+}
+function renderAdminContent(){
+  const el = document.getElementById('admin-content');
+  if(adminActiveTab==='courses'){
+    el.innerHTML = `
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:10px;letter-spacing:.3px;">ADD NEW COURSE</div>
+      <div class="admin-form">
+        <div class="admin-grid">
+          <div><label>Course Title</label><input id="a-title" placeholder="e.g. Node.js Basics"></div>
+          <div><label>Icon (emoji)</label><input id="a-icon" placeholder="🟢" style="width:80px;"></div>
+        </div>
+        <label>Description</label><textarea id="a-desc" placeholder="Short course description..."></textarea>
+        <label>Tags (comma separated)</label><input id="a-tags" placeholder="Beginner, Node.js">
+        <button class="admin-save" onclick="addCourse()">+ Add Course</button>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin:22px 0 10px;letter-spacing:.3px;">EXISTING COURSES</div>
+      ${COURSES.map(c=>`<div class="admin-list-item">
+        <span style="font-size:18px;">${c.icon}</span>
+        <div><div style="font-size:14px;font-weight:600;">${c.title}</div><div style="font-size:11px;color:var(--text3);">${c.modules.length} modules · ${c.tags.join(', ')}</div></div>
+        <button class="a-del" onclick="deleteCourse(${c.id})">🗑</button>
+      </div>`).join('')}`;
+  } else {
+    el.innerHTML = `
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:10px;letter-spacing:.3px;">POST NEW JOB</div>
+      <div class="admin-form">
+        <div class="admin-grid">
+          <div><label>Job Title</label><input id="j-title" placeholder="Java Developer"></div>
+          <div><label>Company</label><input id="j-company" placeholder="Company Name"></div>
+        </div>
+        <div class="admin-grid">
+          <div><label>Location</label><input id="j-loc" placeholder="Bangalore / Remote"></div>
+          <div><label>Salary</label><input id="j-sal" placeholder="₹4–6 LPA"></div>
+        </div>
+        <div class="admin-grid">
+          <div><label>Type</label><select id="j-type"><option value="fresher">Fresher</option><option value="experienced">Experienced</option></select></div>
+          <div><label>Remote?</label><select id="j-remote"><option value="false">No</option><option value="true">Yes</option></select></div>
+        </div>
+        <label>Description</label><textarea id="j-desc" placeholder="Job description..."></textarea>
+        <label>Tags (comma separated)</label><input id="j-tags" placeholder="Java, Spring Boot, Fresher">
+        <label>Application URL</label><input id="j-url" placeholder="https://company.com/careers">
+        <label>Company Emoji</label><input id="j-emoji" placeholder="💻" style="width:80px;">
+        <button class="admin-save" onclick="addJob()">+ Post Job</button>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin:22px 0 10px;letter-spacing:.3px;">ACTIVE JOB OPENINGS</div>
+      ${JOBS.map(j=>`<div class="admin-list-item">
+        <span style="font-size:18px;">${j.emoji}</span>
+        <div><div style="font-size:14px;font-weight:600;">${j.title}</div><div style="font-size:11px;color:var(--text3);">${j.company} · ${j.location} · ${j.salary}</div></div>
+        <button class="a-del" onclick="deleteJob(${j.id})">🗑</button>
+      </div>`).join('')}`;
+  }
+}
+function addCourse(){
+  const title=document.getElementById('a-title').value.trim();
+  const icon=document.getElementById('a-icon').value.trim()||'📘';
+  const desc=document.getElementById('a-desc').value.trim();
+  const tags=document.getElementById('a-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  if(!title||!desc){ showToast('⚠️ Please fill all required fields.'); return; }
+  const newId = Math.max(...COURSES.map(c=>c.id),0)+1;
+  COURSES.push({id:newId,icon,title,desc,tags:tags.length?tags:['New'],color:'badge-blue',modules:[{name:'Module 1',classes:['Class 1','Class 2','Class 3','Class 4'],test:'Module 1 Quiz',progress:0}]});
+  LS.set('tv_courses',COURSES);
+  renderCourses(); renderAdminContent();
+  showToast('✅ Course added!');
+  updateStats();
+}
+function deleteCourse(id){
+  COURSES = COURSES.filter(c=>c.id!==id);
+  LS.set('tv_courses',COURSES);
+  renderCourses(); renderAdminContent();
+  showToast('🗑 Course removed.');
+  updateStats();
+}
+function addJob(){
+  const title=document.getElementById('j-title').value.trim();
+  const company=document.getElementById('j-company').value.trim();
+  const loc=document.getElementById('j-loc').value.trim();
+  const sal=document.getElementById('j-sal').value.trim();
+  const type=document.getElementById('j-type').value;
+  const remote=document.getElementById('j-remote').value==='true';
+  const desc=document.getElementById('j-desc').value.trim();
+  const tags=document.getElementById('j-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  const url=document.getElementById('j-url').value.trim()||'#';
+  const emoji=document.getElementById('j-emoji').value.trim()||'💼';
+  if(!title||!company||!desc){ showToast('⚠️ Fill title, company & description.'); return; }
+  const newId = Math.max(...JOBS.map(j=>j.id),0)+1;
+  JOBS.push({id:newId,emoji,company,title,type,location:loc||'India',salary:sal||'Competitive',remote,desc,applyUrl:url,tags});
+  LS.set('tv_jobs',JOBS);
+  renderJobs(); renderAdminContent();
+  showToast('✅ Job posted!');
+  updateStats();
+}
+function deleteJob(id){
+  JOBS = JOBS.filter(j=>j.id!==id);
+  LS.set('tv_jobs',JOBS);
+  renderJobs(); renderAdminContent();
+  showToast('🗑 Job removed.');
+  updateStats();
+}
+
+/* ─── STATS ────────────────────────────────────────────────────────────────── */
+function updateStats(){
+  document.getElementById('hero-stats').innerHTML = `
+    <div class="stat"><div class="stat-num">${COURSES.length}+</div><div class="stat-label">Tech Courses</div></div>
+    <div class="stat"><div class="stat-num">4.8K</div><div class="stat-label">Students</div></div>
+    <div class="stat"><div class="stat-num">${JOBS.length}</div><div class="stat-label">Job Openings</div></div>
+    <div class="stat"><div class="stat-num">92%</div><div class="stat-label">Placement Rate</div></div>`;
+}
+
+/* ─── UTILS ────────────────────────────────────────────────────────────────── */
+function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+function scrollTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+document.querySelectorAll('.modal-bg').forEach(bg=>{
+  bg.addEventListener('click',e=>{ if(e.target===bg){ bg.classList.remove('active'); clearTimer(); } });
+});
+
+/* ─── INIT ─────────────────────────────────────────────────────────────────── */
+renderCourses();
+renderJobs();
+renderLeaderboard();
+updateStats();
+
+/* Intersection Observer for fade-up on scroll */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.style.animationPlayState='running'; } });
+},{threshold:.12});
+document.querySelectorAll('.step-card').forEach(el=>{ el.style.animationPlayState='paused'; observer.observe(el); });
+</script>
+</body>
+</html>

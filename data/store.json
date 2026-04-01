@@ -1,0 +1,249 @@
+{
+  "courses": [
+    {
+      "id": "java-path",
+      "title": "Java Full Path",
+      "level": "Beginner to intermediate",
+      "videos": 8,
+      "checkpoint_after": 3,
+      "topics": [
+        "Java",
+        "OOP",
+        "SQL"
+      ],
+      "description": "Structured Java classes with milestone quizzes and job readiness flow."
+    },
+    {
+      "id": "python-path",
+      "title": "Python Career Path",
+      "level": "Beginner to job-ready",
+      "videos": 10,
+      "checkpoint_after": 4,
+      "topics": [
+        "Python",
+        "Automation",
+        "Problem Solving"
+      ],
+      "description": "Python classes for support, scripting, and backend preparation."
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "level": "1",
+      "videos": 1,
+      "checkpoint_after": 0,
+      "topics": [
+        "basic java"
+      ],
+      "description": "read it"
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "level": "1",
+      "videos": 1,
+      "checkpoint_after": 0,
+      "topics": [
+        "basic java"
+      ],
+      "description": "read it"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "java-fresher",
+      "title": "Junior Java Developer",
+      "company": "NovaByte Systems",
+      "location": "Bangalore",
+      "type": "Fresher",
+      "track": "java",
+      "salary": "4-6 LPA",
+      "skills": [
+        "Java",
+        "SQL",
+        "OOP"
+      ],
+      "apply_url": "https://example.com/apply/java-fresher"
+    },
+    {
+      "id": "python-fresher",
+      "title": "Python Support Engineer",
+      "company": "CloudMesh Labs",
+      "location": "Hyderabad",
+      "type": "Fresher",
+      "track": "python",
+      "salary": "4-5 LPA",
+      "skills": [
+        "Python",
+        "Automation",
+        "Linux"
+      ],
+      "apply_url": "https://example.com/apply/python-fresher"
+    },
+    {
+      "id": "backend-experienced",
+      "title": "Backend Developer",
+      "company": "StackOrbit",
+      "location": "Remote",
+      "type": "Experienced",
+      "track": "backend",
+      "salary": "8-12 LPA",
+      "skills": [
+        "Spring Boot",
+        "REST APIs",
+        "Microservices"
+      ],
+      "apply_url": "https://example.com/apply/backend-experienced"
+    }
+  ],
+  "tests": {
+    "java": {
+      "label": "Java Screening Test",
+      "pass_mark": 2,
+      "questions": [
+        {
+          "question": "Which concept allows a Java class to inherit features from another class?",
+          "options": [
+            "Inheritance",
+            "Compilation",
+            "Deployment"
+          ],
+          "answer": "Inheritance"
+        },
+        {
+          "question": "Which keyword is used to create an object in Java?",
+          "options": [
+            "make",
+            "new",
+            "object"
+          ],
+          "answer": "new"
+        },
+        {
+          "question": "Which is important for fresher Java roles?",
+          "options": [
+            "OOP basics",
+            "Only Photoshop",
+            "Only blogging"
+          ],
+          "answer": "OOP basics"
+        }
+      ]
+    },
+    "python": {
+      "label": "Python Screening Test",
+      "pass_mark": 2,
+      "questions": [
+        {
+          "question": "Which keyword creates a function in Python?",
+          "options": [
+            "def",
+            "fn",
+            "create"
+          ],
+          "answer": "def"
+        },
+        {
+          "question": "Which data type stores a list of items?",
+          "options": [
+            "list",
+            "route",
+            "class"
+          ],
+          "answer": "list"
+        },
+        {
+          "question": "Which skill matters for a Python support role?",
+          "options": [
+            "Scripting basics",
+            "Only poster design",
+            "Only sales calls"
+          ],
+          "answer": "Scripting basics"
+        }
+      ]
+    },
+    "backend": {
+      "label": "Backend Developer Test",
+      "pass_mark": 2,
+      "questions": [
+        {
+          "question": "What is a REST API used for?",
+          "options": [
+            "Service communication",
+            "Video rendering only",
+            "Photo editing"
+          ],
+          "answer": "Service communication"
+        },
+        {
+          "question": "Which Java framework is common for backend APIs?",
+          "options": [
+            "Spring Boot",
+            "Bootstrap",
+            "Figma"
+          ],
+          "answer": "Spring Boot"
+        },
+        {
+          "question": "What matters in backend development?",
+          "options": [
+            "Scalability and debugging",
+            "Only color theory",
+            "Only reels editing"
+          ],
+          "answer": "Scalability and debugging"
+        }
+      ]
+    }
+  },
+  "students": {
+    "akhil@student.com": {
+      "name": "Akhil Kumar",
+      "email": "akhil@student.com",
+      "progress": {
+        "java": 84,
+        "python": 48
+      },
+      "checkpoint_scores": {
+        "java": 68,
+        "python": 52
+      },
+      "job_eligibility": {
+        "java-fresher": false,
+        "python-fresher": false,
+        "backend-experienced": false
+      },
+      "certificates": [
+        {
+          "title": "Java Foundations and Job Readiness",
+          "issued_on": "2026-04-01"
+        }
+      ],
+      "resume_name": ""
+    },
+    "kavanane@gmail.com": {
+      "name": "Kavana",
+      "email": "kavanane@gmail.com",
+      "progress": {
+        "java": 0,
+        "python": 0
+      },
+      "checkpoint_scores": {
+        "java": 0,
+        "python": 0
+      },
+      "job_eligibility": {
+        "java-fresher": false,
+        "python-fresher": false,
+        "backend-experienced": false
+      },
+      "certificates": [],
+      "resume_name": ""
+    }
+  },
+  "admin_activity": [
+    "Course \"Java\" added.",
+    "Course \"Java\" added."
+  ]
+}
